@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Friendship Day Wishes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      text-align: center;
+      background-color: #8f7b88;
+      overflow: hidden;
+      padding-top: 100px;
+    }
+
+    h1 {
+    font-family: 'Dancing Script', cursive;
+      color: #03090c;
+      font-size: 28px;
+      font-style: italic;
+    }
+
+    input {
+      background-color: #9c7890;
+      padding: 10px 2px;
+      font-size: 16px;
+    }
+
+    input::placeholder {
+      color: #a91790;
+      opacity: 1;
+    }
+
+    button {
+      padding: 8px 16px;
+      font-size: 18px;
+      background-color: rgb(131, 87, 131);
+      color: rgb(156, 38, 129);
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: transform 0.2s;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    #message {
+      font-style: italic;
+      margin-top: 30px;
+      font-size: 24px;
+      color: #121212;
+    }
+
+    #moreMessage {
+      font-style: oblique;
+      margin-top: 20px;
+      font-size: 20px;
+      color: #0c0c0c;
+      padding: 0 20px;
+    }
+
+    .flower {
+      position: absolute;
+      top: -50px;
+      left: 50%;
+      font-size: 30px;
+      color: #ff69b4;
+      animation: fall 3s ease-in infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        top: -50px;
+        transform: translateX(0);
+      }
+      100% {
+        top: 100%;
+        transform: translateX(calc(-50% + 20px));
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Hello, Meghana Reddy here! 🩵</h1>
+
+  <input type="text" id="nameInput" placeholder="ur name here">
+  <button onclick="showMessage()">Tap me</button>
+
+  <div id="message"></div>
+  <button id="moreBtn" onclick="showMore()" style="display:none;">Tap me again</button>
+  <div id="moreMessage"></div>
+
+  <script>
+    function showMessage() {
+      const name = document.getElementById('nameInput').value.trim();
+      const messageDiv = document.getElementById('message');
+      const moreBtn = document.getElementById('moreBtn');
+      const moreMessage = document.getElementById('moreMessage');
+
+      moreMessage.innerHTML = ""; // Clear previous paragraph if any
+
+      if (!name) {
+        messageDiv.innerHTML = "enter your name 😊";
+        moreBtn.style.display = "none";
+        return;
+      }
+
+      const message = `Happy friendship day  <strong>${name}</strong> 💛💛<br><br>
+      🤝 Friendship between us is a ship, sailing along the ocean that has no destination 💟`;
+
+      messageDiv.innerHTML = message;
+      moreBtn.style.display = "inline-block"; // Show the second button
+      createFallingFlowers();
+    }
+
+    function createFallingFlowers() {
+      const flowerCount = 10;
+      let flowerDelay = 0;
+
+      for (let i = 0; i < flowerCount; i++) {
+        setTimeout(() => {
+          let flower = document.createElement('div');
+          flower.classList.add('flower');
+          flower.innerHTML = '🌸';
+          flower.style.left = `${Math.random() * 100}%`;
+          flower.style.animationDuration = `${Math.random() * 2 + 3}s`;
+          document.body.appendChild(flower);
+          setTimeout(() => {
+            flower.remove();
+          }, 5000);
+        }, flowerDelay);
+        flowerDelay += Math.random() * 400 + 100;
+      }
+    }
+
+    function showMore() {
+      const moreMessage = document.getElementById('moreMessage');
+      const paragraph = `Why is it on this day?<br><br>
+      In 1935, the U.S. Congress declared the first Sunday of August as National Friendship Day. 💖<br><br>
+      The idea was to dedicate a day to celebrate the special bond between friends, to express gratitude, and take time to reconnect or strengthen the bond. 🌼`;
+
+      moreMessage.innerHTML = paragraph;
+    }
+  </script>
+
+</body>
+</html>
